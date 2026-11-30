@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorMate - AI Content Ideas</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 18px;
+  background: #ffffff;
+  color: #333333;
+}
+.container { max-width: 600px; margin: auto; }
+h1 {
+  text-align: center;
+  color: #8A2BE2;
+  font-size: 27px;
+}
+.subtitle {
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+.form-group { margin-bottom: 16px; }
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #f8f8f8;
+  font-size: 15px;
+}
+.generate {
+  width: 100%;
+  padding: 16px;
+  background: #8A2BE2;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+.generate:active { background: #6A5ACD; }
+.ideas-section {
+  margin-top: 30px;
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+h2 {
+  text-align: center;
+  color: #6A5ACD;
+}
+.idea-card {
+  padding: 18px;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.06);
+}
+.idea-title {
+  color: #8A2BE2;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.idea-description {
+  line-height: 1.6;
+  color: #555;
+}
+.meta {
+  font-size: 12px;
+  color: #777;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+.action-button {
+  flex: 1;
+  min-width: 75px;
+  padding: 10px 5px;
+  background: #f3eaff;
+  color: #7134b5;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.message {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin-top: 12px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🚀 AI Content Ideas</h1>
+<p class="subtitle">Fresh Ideas. Better Content. Bigger Reach.</p>
+
+<div class="form-group">
+<label for="niche">Niche:</label>
+<select id="niche">
+<option value="Beauty">Beauty</option>
+<option value="Food">Food</option>
+<option value="Travel">Travel</option>
+<option value="Gaming">Gaming</option>
+<option value="Education">Education</option>
+<option value="Fashion">Fashion</option>
+<option value="Lifestyle">Lifestyle</option>
+<option value="Comedy">Comedy</option>
+<option value="Technology">Technology</option>
+<option value="Vlogging">Vlogging</option>
+<option value="Business">Business</option>
+<option value="Other">Other</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="platform">Platform:</label>
+<select id="platform">
+<option>YouTube</option>
+<option>TikTok</option>
+<option>Facebook</option>
+<option>All Platforms</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="contentType">Content Type:</label>
+<select id="contentType">
+<option>Short Video</option>
+<option>Long Video</option>
+<option>Reel</option>
+<option>Tutorial</option>
+<option>Vlog</option>
+<option>Review</option>
+<option>Story</option>
+<option>Educational</option>
+<option>Entertainment</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="goal">Goal:</label>
+<select id="goal">
+<option>More Views</option>
+<option>More Followers</option>
+<option>Engagement</option>
+<option>Brand Awareness</option>
+<option>Educational</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="tone">Tone:</label>
+<select id="tone">
+<option>Funny</option>
+<option>Professional</option>
+<option>Emotional</option>
+<option>Energetic</option>
+<option>Educational</option>
+<option>Friendly</option>
+</select>
+</div>
+
+<button class="generate" id="generate">✨ GENERATE IDEAS</button>
+
+<div class="ideas-section">
+<h2>Generated Ideas</h2>
+<div id="results">
+<p class="message">Choose your preferences and generate your ideas!</p>
+</div>
+</div>
+
+<div class="ideas-section">
+<h2>❤️ Saved Ideas</h2>
+<div id="savedIdeas">
+<p class="message">Your saved ideas will appear here.</p>
+</div>
+</div>
+
+<p class="message" id="status"></p>
+</div>
+
+<script>
+const templates = {
+ Beauty: [
+  "5 Simple Beauty Tips Everyone Should Know",
+  "My Favourite Beauty Routine",
+  "Common Beauty Mistakes to Avoid"
+ ],
+ Food: [
+  "Easy Recipes You Can Make at Home",
+  "Testing a Popular Food Trend",
+  "5 Delicious Foods Worth Trying"
+ ],
+ Travel: [
+  "Beautiful Places You Should Visit",
+  "A Day Exploring a New Destination",
+  "Travel Tips for Beginners"
+ ],
+ Gaming: [
+  "Top Gaming Moments",
+  "Beginner Tips and Tricks",
+  "Trying a New Game Challenge"
+ ],
+ Education: [
+  "Learn Something New in 60 Seconds",
+  "5 Interesting Facts About This Topic",
+  "Common Questions Answered"
+ ],
+ Fashion: [
+  "Simple Outfit Ideas",
+  "Fashion Trends Worth Trying",
+  "How to Style Everyday Clothes"
+ ],
+ Lifestyle: [
+  "A Day in My Life",
+  "Simple Daily Habits",
+  "Things That Make Life Easier"
+ ],
+ Comedy: [
+  "Funny Everyday Situations",
+  "Things Everyone Can Relate To",
+  "A Funny Unexpected Challenge"
+ ],
+ Technology: [
+  "Useful Technology Tips",
+  "Apps That Make Life Easier",
+  "Exploring a New Tech Feature"
+ ],
+ Vlogging: [
+  "A Behind-the-Scenes Day",
+  "My Everyday Experience",
+  "Something New I Tried Today"
+ ],
+ Business: [
+  "Simple Business Lessons",
+  "Small Business Ideas",
+  "Common Beginner Mistakes"
+ ],
+ Other: [
+  "5 Interesting Things to Discover",
+  "A Creative Challenge",
+  "My Personal Experience"
+ ]
+};
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g, c => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;',
+  '"':'&quot;', "'":'&#39;'
+ }[c]));
+}
+
+function makeIdea(title, niche, platform, type, goal, tone, index) {
+ const descriptions = [
+  `Create an engaging ${type.toLowerCase()} about ${title.toLowerCase()}. Use a strong opening and share useful points with your audience.`,
+  `Explore ${title.toLowerCase()} in a creative ${tone.toLowerCase()} style. Encourage viewers to comment and share their experiences.`,
+  `Make a ${type.toLowerCase()} featuring ${title.toLowerCase()}. Keep it clear, interesting and suitable for your audience.`
+ ];
+ return {
+  title,
+  description: descriptions[index],
+  niche, platform, type, goal, tone
+ };
+}
+
+let currentIdeas = [];
+
+function renderIdea(idea, index) {
+ return `
+ <div class="idea-card">
+  <div class="idea-title">${escapeHTML(idea.title)}</div>
+  <div class="idea-description">${escapeHTML(idea.description)}</div>
+  <div class="meta">
+   Platform: ${escapeHTML(idea.platform)}<br>
+   Niche: ${escapeHTML(idea.niche)}<br>
+   Content Type: ${escapeHTML(idea.type)}<br>
+   Goal: ${escapeHTML(idea.goal)}<br>
+   Tone: ${escapeHTML(idea.tone)}
+  </div>
+  <div class="actions">
+   <button class="action-button" onclick="saveIdea(${index})">♡ Save</button>
+   <button class="action-button" onclick="shareIdea(${index})">Share</button>
+   <button class="action-button" onclick="calendarIdea(${index})">Calendar</button>
+  </div>
+ </div>`;
+}
+
+document.getElementById("generate").addEventListener("click", function() {
+ const niche = document.getElementById("niche").value;
+ const platform = document.getElementById("platform").value;
+ const type = document.getElementById("contentType").value;
+ const goal = document.getElementById("goal").value;
+ const tone = document.getElementById("tone").value;
+
+ currentIdeas = templates[niche].map((title, index) =>
+  makeIdea(title, niche, platform, type, goal, tone, index)
+ );
+
+ document.getElementById("results").innerHTML =
+  currentIdeas.map((idea, index) => renderIdea(idea, index)).join("");
+
+ document.getElementById("status").textContent =
+  "Your content ideas are ready!";
+
+ document.getElementById("results").scrollIntoView({
+  behavior: "smooth", block: "start"
+ });
+});
+
+function getSaved() {
+ try {
+  return JSON.parse(localStorage.getItem("creatorMateSaved") || "[]");
+ } catch(e) {
+  return [];
+ }
+}
+
+function saveIdea(index) {
+ const idea = currentIdeas[index];
+ if (!idea) return;
+ const saved = getSaved();
+
+ if (saved.some(item =>
+  item.title === idea.title && item.niche === idea.niche)) {
+  document.getElementById("status").textContent =
+   "This idea is already saved.";
+  return;
+ }
+
+ saved.push(idea);
+ try {
+  localStorage.setItem("creatorMateSaved", JSON.stringify(saved));
+  showSaved();
+  document.getElementById("status").textContent =
+   "Idea saved successfully!";
+ } catch(e) {
+  document.getElementById("status").textContent =
+   "Saving is not supported in this preview.";
+ }
+}
+
+function showSaved() {
+ const saved = getSaved();
+ document.getElementById("savedIdeas").innerHTML =
+  saved.length
+  ? saved.map((idea, index) => `
+   <div class="idea-card">
+    <div class="idea-title">${escapeHTML(idea.title)}</div>
+    <div class="idea-description">${escapeHTML(idea.description)}</div>
+    <button class="action-button" onclick="removeSaved(${index})">Remove</button>
+   </div>`).join("")
+  : '<p class="message">Your saved ideas will appear here.</p>';
+}
+
+function removeSaved(index) {
+ const saved = getSaved();
+ saved.splice(index, 1);
+ try {
+  localStorage.setItem("creatorMateSaved", JSON.stringify(saved));
+  showSaved();
+ } catch(e) {
+  document.getElementById("status").textContent =
+   "Unable to update saved ideas.";
+ }
+}
+
+async function shareIdea(index) {
+ const idea = currentIdeas[index];
+ if (!idea) return;
+ const text = idea.title + "\n" + idea.description;
+ try {
+  if (navigator.share) {
+   await navigator.share({title: idea.title, text});
+  } else if (navigator.clipboard) {
+   await navigator.clipboard.writeText(text);
+   document.getElementById("status").textContent =
+    "Idea copied. You can share it now!";
+  } else {
+   document.getElementById("status").textContent =
+    "Sharing is unavailable in this preview.";
+  }
+ } catch(e) {}
+}
+
+function calendarIdea(index) {
+ const idea = currentIdeas[index];
+ if (!idea) return;
+
+ const date = new Date();
+ date.setDate(date.getDate() + 1);
+ const format = d =>
+  d.toISOString().replace(/[-:]/g,"").split(".")[0] + "Z";
+
+ const ics = [
+  "BEGIN:VCALENDAR",
+  "VERSION:2.0",
+  "BEGIN:VEVENT",
+  "DTSTART:" + format(date),
+  "SUMMARY:" + idea.title.replace(/[,;]/g," "),
+  "DESCRIPTION:" + idea.description.replace(/\n/g," "),
+  "END:VEVENT",
+  "END:VCALENDAR"
+ ].join("\r\n");
+
+ const blob = new Blob([ics], {type:"text/calendar"});
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+ link.href = url;
+ link.download = "CreatorMate-Idea.ics";
+ link.click();
+ URL.revokeObjectURL(url);
+
+ document.getElementById("status").textContent =
+  "Calendar file prepared. Open it to add your event.";
+}
+
+showSaved();
+</script>
+</body>
+</html>
