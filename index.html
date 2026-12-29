@@ -427,7 +427,8 @@ async function shareIdea(index) {
     ? "Idea copied! You can paste and share it."
     : "Sharing is unavailable in this preview.";
 }
-async function calendarIdea(index) {
+
+  async function calendarIdea(index) {
   const idea = currentIdeas[index];
   if (!idea) return;
 
