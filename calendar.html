@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorMate Calendar</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 30px 18px;
+  background: #ffffff;
+  color: #333;
+}
+h2 { color: #8A2BE2; }
+button {
+  background: #8A2BE2;
+  color: white;
+  border: 0;
+  padding: 14px 22px;
+  border-radius: 9px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<h2>📅 CreatorMate Calendar</h2>
+<p id="message">Your calendar event is ready.</p>
+<button id="addEvent">Add to Google Calendar</button>
+
+<script>
+const params = new URLSearchParams(location.search);
+const title = params.get("title") || "CreatorMate Content Idea";
+const description = params.get("description") || "";
+
+const start = new Date();
+start.setDate(start.getDate() + 1);
+start.setHours(9, 0, 0, 0);
+
+const end = new Date(start.getTime() + 60 * 60 * 1000);
+
+function formatDate(date) {
+  return date.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+}
+
+document.getElementById("addEvent").addEventListener("click", () => {
+  const url = new URL("https://calendar.google.com/calendar/render");
+  url.searchParams.set("action", "TEMPLATE");
+  url.searchParams.set("text", title);
+  url.searchParams.set("details", description);
+  url.searchParams.set("dates", formatDate(start) + "/" + formatDate(end));
+
+  window.open(url.toString(), "_blank");
+});
+</script>
+
+</body>
+</html>
